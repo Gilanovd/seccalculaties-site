@@ -472,7 +472,7 @@ def layout(page):
 </footer>
 <nav class="actionbar" aria-label="Snel contact">
   <a class="call" href="{TEL}">{I["phone"]}Bellen</a>
-  <a class="mail" href="{esc(MAIL_REQUEST)}">{I["mail"]}Mailen</a>
+  <a class="mail" href="{esc(MAIL_REQUEST)}" data-conversie="mailen">{I["mail"]}Mailen</a>
 </nav>
 {cookie_banner}<script src="/assets/js/site.js?v={JS_V}" defer></script>
 </body>

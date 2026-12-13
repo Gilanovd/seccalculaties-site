@@ -63,8 +63,8 @@
     var a = e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
     if (!a) return;
     var href = a.getAttribute('href');
-    var type = href.indexOf('tel:') === 0 ? 'bellen'
-      : (href.indexOf('subject=') > -1 ? 'plattegronden_sturen' : 'mailen');
+    var type = a.getAttribute('data-conversie') || (href.indexOf('tel:') === 0 ? 'bellen'
+      : (href.indexOf('subject=') > -1 ? 'plattegronden_sturen' : 'mailen'));
     var plek = a.closest('.actionbar') ? 'mobiele balk' : a.closest('.topbar') ? 'bovenbalk'
       : a.closest('.header') ? 'menu' : a.closest('.footer') ? 'voettekst' : 'pagina';
     window.dataLayer = window.dataLayer || [];
