@@ -331,14 +331,27 @@ def layout(page):
     graph += page.get("schema", [])
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
 
-    gtm_head = gtm_body = ""
+    gtm_head = gtm_body = cookie_banner = cookie_link = ""
     if GTM:
-        gtm_head = ("<!-- Google Tag Manager -->\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':"
+        # Consent Mode v2 (basis): standaard niets meten; pas na 'Accepteren' mag Analytics cookies plaatsen.
+        gtm_head = ("<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+                    "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',"
+                    "analytics_storage:'denied',wait_for_update:500});"
+                    "try{if(localStorage.getItem('sec-cookie-keuze')==='ja'){gtag('consent','update',{analytics_storage:'granted'});}}catch(e){}"
+                    "</script>\n"
+                    "<!-- Google Tag Manager -->\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':"
                     "new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),"
                     "dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;"
                     f"f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{esc(GTM)}');</script>\n<!-- End Google Tag Manager -->\n")
         gtm_body = (f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={esc(GTM)}" height="0" width="0" '
                     'style="display:none;visibility:hidden"></iframe></noscript>\n')
+        cookie_banner = ('<div class="cookie" id="cookie" role="dialog" aria-label="Cookies" hidden>'
+                         '<p class="cookie-title">Mogen wij meten?</p>'
+                         '<p>Wij willen met Google Analytics bijhouden hoe bezoekers onze website gebruiken, zodat wij hem kunnen verbeteren. '
+                         'Dat doen wij alleen als u dat goed vindt. <a href="/privacy/">Meer informatie</a></p>'
+                         '<div class="btn-row"><button type="button" class="btn btn--dark" data-cookie="ja">Accepteren</button>'
+                         '<button type="button" class="btn btn--outline" data-cookie="nee">Weigeren</button></div></div>\n')
+        cookie_link = '<li><button type="button" class="link-button" data-cookie-open>Cookie-instellingen</button></li>'
     gsc = f'<meta name="google-site-verification" content="{esc(GSC)}">\n' if (GSC and url == "/") else ""
 
     current = ' aria-current="page"'
@@ -419,6 +432,8 @@ def layout(page):
           <li><a href="/over-ons/">Over ons</a></li>
           <li><a href="/contact/">Contact en route</a></li>
           <li><a href="/assets/downloads/algemene-voorwaarden-sec-calculaties.pdf">Algemene voorwaarden (pdf)</a></li>
+          <li><a href="/privacy/">Privacy en cookies</a></li>
+          {cookie_link}
           <li>KvK {BIZ["kvk"]}</li>
           <li>Btw {BIZ["btw_display"]}</li>
         </ul>
@@ -434,7 +449,7 @@ def layout(page):
   <a class="call" href="{TEL}">{I["phone"]}Bellen</a>
   <a class="mail" href="{esc(MAIL_REQUEST)}">{I["mail"]}Mailen</a>
 </nav>
-<script src="/assets/js/site.js" defer></script>
+{cookie_banner}<script src="/assets/js/site.js" defer></script>
 </body>
 </html>
 '''
@@ -597,6 +612,8 @@ standard_page("uitbesteden", "/afbouwcalculatie-uitbesteden/", "afbouwcalculatie
 _o = load("paginas/over-ons.json")
 standard_page("over-ons", "/over-ons/", "over-ons/index.html", [("/", "Home"), ("/over-ons/", "Over ons")],
               cta=(_o.get("contactblok_kop") or ALG["contactblok_kop"], _o.get("contactblok_tekst") or ALG["contactblok_tekst"]))
+
+standard_page("privacy", "/privacy/", "privacy/index.html", [("/", "Home"), ("/privacy/", "Privacy en cookies")])
 
 # ---- Contact
 K = load("paginas/contact.json")

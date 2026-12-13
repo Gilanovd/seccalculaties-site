@@ -190,6 +190,17 @@ collections:
           - { name: zijblok_kop, label: "Kop van het contactblok rechts", widget: string, required: false }
           - { name: contactblok_kop, label: "Kop van het contactblok onderaan", widget: string, required: false }
           - { name: contactblok_tekst, label: "Tekst van het contactblok onderaan", widget: text, required: false }
+      - name: privacy
+        label: "Privacy en cookies"
+        file: content/paginas/privacy.json
+        fields:
+          - { name: seo_titel, label: "Titel in Google (SEO-titel)", widget: string }
+          - { name: seo_omschrijving, label: "Omschrijving in Google (meta description)", widget: text }
+          - { name: label, label: "Klein label boven de kop", widget: string }
+          - { name: kop, label: "Hoofdkop van de pagina (H1)", widget: string }
+          - { name: intro, label: "Introtekst onder de kop", widget: text }
+          - { name: inhoud, label: "Tekst van de pagina", widget: markdown, buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list], editor_components: [] }
+          - { name: zijblok_kop, label: "Kop van het contactblok rechts", widget: string, required: false }
       - name: contact
         label: "Contact"
         file: content/paginas/contact.json
