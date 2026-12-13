@@ -33,6 +33,17 @@ PREFIX = os.environ.get("SITE_PATH_PREFIX", CONFIG.get("path_prefix", "")).rstri
 NOINDEX = bool(CONFIG.get("noindex")) or os.environ.get("SITE_NOINDEX", "").lower() == "true"
 TODAY = datetime.date.today().isoformat()
 
+
+def asset_version(rel):
+    """Korte hash van een bestand, zodat browsers na een wijziging direct de nieuwe versie laden."""
+    import hashlib
+    with open(os.path.join(SRC, rel), "rb") as f:
+        return hashlib.md5(f.read()).hexdigest()[:8]
+
+
+CSS_V = asset_version("assets/css/site.css")
+JS_V = asset_version("assets/js/site.js")
+
 # ---------------------------------------------------------------- inhoud (bewerkbaar via /admin)
 CONTENT = os.path.join(ROOT, "content")
 
@@ -337,7 +348,10 @@ def layout(page):
         gtm_head = ("<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
                     "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',"
                     "analytics_storage:'denied',wait_for_update:500});"
-                    "try{if(localStorage.getItem('sec-cookie-keuze')==='ja'){gtag('consent','update',{analytics_storage:'granted'});}}catch(e){}"
+                    # Eerder gemaakte keuze (bijv. "stat,mkt") direct toepassen, voordat Tag Manager laadt.
+                    "try{var k=localStorage.getItem('sec-cookies');if(k!==null){var m=k.indexOf('mkt')>-1?'granted':'denied';"
+                    "gtag('consent','update',{analytics_storage:k.indexOf('stat')>-1?'granted':'denied',"
+                    "ad_storage:m,ad_user_data:m,ad_personalization:m});}}catch(e){}"
                     "</script>\n"
                     "<!-- Google Tag Manager -->\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':"
                     "new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),"
@@ -345,12 +359,23 @@ def layout(page):
                     f"f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{esc(GTM)}');</script>\n<!-- End Google Tag Manager -->\n")
         gtm_body = (f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={esc(GTM)}" height="0" width="0" '
                     'style="display:none;visibility:hidden"></iframe></noscript>\n')
-        cookie_banner = ('<div class="cookie" id="cookie" role="dialog" aria-label="Cookies" hidden>'
-                         '<p class="cookie-title">Mogen wij meten?</p>'
-                         '<p>Wij willen met Google Analytics bijhouden hoe bezoekers onze website gebruiken, zodat wij hem kunnen verbeteren. '
-                         'Dat doen wij alleen als u dat goed vindt. <a href="/privacy/">Meer informatie</a></p>'
-                         '<div class="btn-row"><button type="button" class="btn btn--dark" data-cookie="ja">Accepteren</button>'
-                         '<button type="button" class="btn btn--outline" data-cookie="nee">Weigeren</button></div></div>\n')
+        cookie_banner = f'''<div class="cookie" id="cookie" role="dialog" aria-labelledby="cookie-titel" hidden>
+  <div class="cookie-main">
+    <p class="cookie-title" id="cookie-titel">Deze website gebruikt cookies</p>
+    <p>Wij gebruiken cookies om onze website goed te laten werken, het gebruik ervan te analyseren en onze dienstverlening te verbeteren. Klik op 'Alles accepteren' om akkoord te gaan, of pas uw voorkeuren aan. <a href="/privacy/">Meer informatie</a></p>
+  </div>
+  <div class="cookie-prefs" hidden>
+    <label class="cookie-opt"><span><strong>Noodzakelijk</strong><small>Nodig om de website goed te laten werken.</small></span><input type="checkbox" checked disabled><span class="switch" aria-hidden="true"></span></label>
+    <label class="cookie-opt"><span><strong>Statistieken</strong><small>Helpen ons begrijpen hoe bezoekers de website gebruiken.</small></span><input type="checkbox" data-cookie-cat="stat"><span class="switch" aria-hidden="true"></span></label>
+    <label class="cookie-opt"><span><strong>Marketing</strong><small>Worden gebruikt om relevante advertenties te tonen.</small></span><input type="checkbox" data-cookie-cat="mkt"><span class="switch" aria-hidden="true"></span></label>
+  </div>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn--gold" data-cookie="alles">Alles accepteren</button>
+    <button type="button" class="btn btn--outline" data-cookie="aanpassen">Aanpassen</button>
+    <button type="button" class="btn btn--outline" data-cookie="opslaan" hidden>Keuze opslaan</button>
+  </div>
+</div>
+'''
         cookie_link = '<li><button type="button" class="link-button" data-cookie-open>Cookie-instellingen</button></li>'
     gsc = f'<meta name="google-site-verification" content="{esc(GSC)}">\n' if (GSC and url == "/") else ""
 
@@ -385,7 +410,7 @@ def layout(page):
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/raleway-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/site.css?v={CSS_V}">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
@@ -449,7 +474,7 @@ def layout(page):
   <a class="call" href="{TEL}">{I["phone"]}Bellen</a>
   <a class="mail" href="{esc(MAIL_REQUEST)}">{I["mail"]}Mailen</a>
 </nav>
-{cookie_banner}<script src="/assets/js/site.js" defer></script>
+{cookie_banner}<script src="/assets/js/site.js?v={JS_V}" defer></script>
 </body>
 </html>
 '''
