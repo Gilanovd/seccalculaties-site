@@ -472,7 +472,7 @@ def other_services(url):
 </section>'''
 
 
-def standard_page(slug, url, file, trail, service=False, extra_after="", cta=None):
+def standard_page(slug, url, file, trail, service=False, tiles=None, extra_after="", cta=None):
     """Pagina met kop, tekstkolom met zijblok, (andere diensten), vragen en contactblok."""
     c = load(f"paginas/{slug}.json")
     faqs = faqs_of(c)
@@ -490,7 +490,7 @@ def standard_page(slug, url, file, trail, service=False, extra_after="", cta=Non
     {aside_html(c.get("zijblok_kop") or "Calculatie nodig?")}
   </div>
 </section>
-{other_services(url) if service else ""}{extra_after}
+{other_services(url) if (service if tiles is None else tiles) else ""}{extra_after}
 {faq_html(faqs, c.get("faq_kop") or "Veelgestelde vragen") if faqs else ""}
 {cta_html(*(cta or ()))}'''
     PAGES.append({"url": url, "file": file, "title": c["seo_titel"], "description": c["seo_omschrijving"],
@@ -608,7 +608,7 @@ standard_page("advies", "/advies-brand-geluid-stabiliteit/", "advies-brand-gelui
 standard_page("offertes-en-inkoop", "/offertes-en-inkoop/", "offertes-en-inkoop/index.html",
               [("/", "Home"), ("/diensten/", "Diensten"), ("/offertes-en-inkoop/", "Offertes en inkoop")], service=True)
 standard_page("uitbesteden", "/afbouwcalculatie-uitbesteden/", "afbouwcalculatie-uitbesteden/index.html",
-              [("/", "Home"), ("/afbouwcalculatie-uitbesteden/", "Afbouwcalculatie uitbesteden")], service=True)
+              [("/", "Home"), ("/afbouwcalculatie-uitbesteden/", "Afbouwcalculatie uitbesteden")], service=True, tiles=False)
 _o = load("paginas/over-ons.json")
 standard_page("over-ons", "/over-ons/", "over-ons/index.html", [("/", "Home"), ("/over-ons/", "Over ons")],
               cta=(_o.get("contactblok_kop") or ALG["contactblok_kop"], _o.get("contactblok_tekst") or ALG["contactblok_tekst"]))
