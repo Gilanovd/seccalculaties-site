@@ -1,0 +1,24 @@
+{
+  "diensten": [
+    {
+      "id": "metal-stud",
+      "titel": "Metal stud calculatie",
+      "tekst": "Materiaal en uren voor metal stud wanden en plafonds, berekend op basis van bestek en plattegronden."
+    },
+    {
+      "id": "hoeveelheden",
+      "titel": "Hoeveelheden uittrekken",
+      "tekst": "Nauwkeurige hoeveelheden, zo aangeleverd dat u ze direct in uw eigen systeem verwerkt."
+    },
+    {
+      "id": "advies",
+      "titel": "Advies en alternatieven",
+      "tekst": "Advies over brandwerendheid, geluid en stabiliteit, en slimme alternatieven die kosten besparen."
+    },
+    {
+      "id": "offertes",
+      "titel": "Offertes en inkoop",
+      "tekst": "Offertes op basis van uw inkoopgegevens. Desgewenst verzorgen wij ook de inkoop van materialen."
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "seo_titel": "Afbouwcalculatie voor de droge afbouw | SEC Calculaties",
+  "seo_omschrijving": "Calculatiebureau voor afbouwbedrijven: hoeveelheden en begrotingen voor metal stud wanden en plafonds, uit bestek en plattegrond. 30+ jaar ervaring.",
+  "label": "Calculatiebureau droge afbouw",
+  "kop": "Afbouwcalculatie voor",
+  "kop_geel": "metal stud wanden en plafonds",
+  "intro": "SEC Calculaties berekent voor afbouwbedrijven, architecten, beleggers en projectontwikkelaars de benodigde materialen en uren, op basis van het bestek en de plattegronden. De hoeveelheden trekken wij met Bluebeam uit, rechtstreeks vanaf de pdf-plattegronden.",
+  "kenmerken": [
+    "Meer dan 30 jaar ervaring in de afbouw",
+    "Werkgebied heel Nederland",
+    "Hoeveelheden uittrekken met Bluebeam"
+  ],
+  "diensten_label": "Diensten",
+  "diensten_kop": "Calculaties voor de droge afbouw",
+  "diensten_intro": "Wij nemen het theoretische deel van uw werk over: van hoeveelheden uittrekken tot een complete offerte.",
+  "waarom_label": "Waarom SEC Calculaties",
+  "waarom_kop": "Uw afbouwcalculatie uitbesteden aan vakmensen",
+  "waarom_intro": "Wij hebben jarenlang zelf metal stud wanden en plafonds gebouwd. Die praktijkkennis zit in elke calculatie.",
+  "waarom_punten": [
+    {
+      "titel": "Meer dan 30 jaar ervaring",
+      "tekst": "Wij komen uit de afbouwwereld en kennen het vak van calculatie tot oplevering."
+    },
+    {
+      "titel": "Materiaalkennis",
+      "tekst": "Door onze kennis van materialen en systemen zijn wij in de droge afbouw in alle markten thuis."
+    },
+    {
+      "titel": "Strakke planning",
+      "tekst": "Wij werken met een realistische planning, zodat u uw project op tijd kunt indienen."
+    },
+    {
+      "titel": "Heldere communicatie",
+      "tekst": "Wij luisteren, stellen de juiste vragen en houden korte lijnen met u."
+    },
+    {
+      "titel": "Goede prijs-kwaliteitverhouding",
+      "tekst": "U krijgt kwaliteit voor een passende prijs."
+    },
+    {
+      "titel": "Heel Nederland",
+      "tekst": "Wij werken digitaal en zijn daardoor in het hele land inzetbaar."
+    }
+  ],
+  "werkwijze_label": "Werkwijze",
+  "werkwijze_kop": "Zo werkt een calculatie bij SEC Calculaties",
+  "werkwijze_stappen": [
+    {
+      "titel": "U stuurt bestek en plattegronden",
+      "tekst": "Mail de projectstukken en laat weten wat er berekend moet worden en wanneer."
+    },
+    {
+      "titel": "Wij trekken de hoeveelheden uit",
+      "tekst": "Met Bluebeam bepalen wij per wand- en plafondtype de hoeveelheden materiaal en uren."
+    },
+    {
+      "titel": "U ontvangt de calculatie",
+      "tekst": "Overzichtelijk en klaar om in uw eigen systeem te verwerken."
+    },
+    {
+      "titel": "Advies, offerte of inkoop",
+      "tekst": "Desgewenst met alternatieven, advies en een offerte op basis van uw inkoopgegevens."
+    }
+  ],
+  "over_label": "Over ons",
+  "over_kop": "Van afbouwbedrijf naar calculatiebureau",
+  "over_tekst": "Vijftien jaar lang bouwden wij met ons afbouwbedrijf Comperto BV metal stud wanden en plafonds in heel Nederland. Wij deden alles zelf: het project opnemen, calculeren, offreren, inkopen, plannen en begeleiden tot de oplevering.\n\nEind 2020 kozen wij voor onze grootste kracht: het uittrekken van hoeveelheden en het begroten van metal stud wanden en plafonds. Zo ontstond SEC Calculaties. Met die ervaring ondersteunen wij nu afbouwbedrijven bij hun calculaties en offertes.",
+  "faq_kop": "Veelgestelde vragen over afbouwcalculatie",
+  "faq": [
+    {
+      "vraag": "Wat doet een calculatiebureau voor de afbouw?",
+      "antwoord": "Een calculatiebureau rekent voor afbouwbedrijven, architecten, beleggers en projectontwikkelaars uit hoeveel materiaal en hoeveel uren een project kost. SEC Calculaties is gespecialiseerd in de droge afbouw: wij trekken de hoeveelheden van metal stud wanden en plafonds uit het bestek en de plattegronden en maken daar een begroting van."
+    },
+    {
+      "vraag": "Welke gegevens hebben jullie nodig voor een afbouwcalculatie?",
+      "antwoord": "Het bestek en de plattegronden van het project, bijvoorbeeld als pdf. Wilt u een complete offerte, stuur dan ook uw inkoopgegevens mee. Ontbreekt er iets, dan nemen wij contact met u op."
+    },
+    {
+      "vraag": "Kan ik de hoeveelheden in mijn eigen calculatieprogramma gebruiken?",
+      "antwoord": "Ja. Wij leveren de hoeveelheden zo aan dat u ze eenvoudig in uw eigen systeem verwerkt."
+    },
+    {
+      "vraag": "Waarmee trekken jullie de hoeveelheden uit?",
+      "antwoord": "Wij trekken de hoeveelheden uit met Bluebeam, rechtstreeks vanaf de pdf-plattegronden. Door het gebruik van Bluebeam zijn eventuele latere wijzigingen snel en efficiënt door te voeren, ook als de definitieve werktekeningen komen."
+    },
+    {
+      "vraag": "Werken jullie in heel Nederland?",
+      "antwoord": "Ja. Omdat wij digitaal werken, is ons werkgebied heel Nederland. Voor een kennismaking komen wij graag bij u langs."
+    },
+    {
+      "vraag": "Kunnen jullie ook advies geven en de inkoop verzorgen?",
+      "antwoord": "Ja. Wij geven advies over brandwerendheid, geluid en stabiliteit, in overleg met fabrikanten zoals Gyproc en Knauf. Ook maken wij offertes op basis van uw inkoopgegevens en kunnen wij de inkoop van de materialen verzorgen."
+    }
+  ]
+}

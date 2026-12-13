@@ -1,0 +1,202 @@
+# Bewerkomgeving (Sveltia CMS) voor de website van SEC Calculaties.
+# Elke keer opslaan = een wijziging in GitHub; de site wordt daarna binnen ongeveer 1 minuut opnieuw gepubliceerd.
+backend:
+  name: github
+  repo: Gilanovd/seccalculaties-site
+  branch: main
+  commit_messages:
+    update: "Tekst aangepast via bewerkpagina: {{slug}}"
+
+media_folder: src/assets/img/uploads
+public_folder: /assets/img/uploads
+site_url: https://gilanovd.github.io/seccalculaties-site/
+
+collections:
+  - name: algemeen
+    label: "Bedrijfsgegevens en algemeen"
+    format: json
+    editor: { preview: false }
+    files:
+      - name: bedrijf
+        label: "Bedrijfsgegevens (telefoon, e-mail, adres)"
+        file: content/bedrijf.json
+        fields:
+          - { name: naam, label: Bedrijfsnaam, widget: string }
+          - { name: telefoon, label: Telefoonnummer, widget: string, hint: "Zoals het op de site moet staan, bijvoorbeeld 06 24 19 62 13. De belknoppen worden automatisch aangepast." }
+          - { name: email, label: E-mailadres, widget: string, hint: "Alle mailknoppen op de site gebruiken dit adres." }
+          - { name: straat, label: "Straat en huisnummer", widget: string }
+          - { name: postcode, label: Postcode, widget: string }
+          - { name: plaats, label: Plaats, widget: string }
+          - { name: kvk, label: KvK-nummer, widget: string }
+          - { name: btw, label: Btw-nummer, widget: string }
+          - { name: google_maps_link, label: "Link naar Google Maps (routeknop)", widget: string, required: false }
+      - name: algemeen
+        label: "Teksten die op elke pagina staan"
+        file: content/algemeen.json
+        fields:
+          - { name: knop_aanvragen, label: "Tekst op de knop 'calculatie aanvragen'", widget: string }
+          - { name: contactblok_kop, label: "Kop van het contactblok onderaan", widget: string }
+          - { name: contactblok_tekst, label: "Tekst van het contactblok onderaan", widget: text }
+          - { name: zijblok_tekst, label: "Tekst in het contactblok rechts", widget: text }
+          - { name: footer_tekst, label: "Tekst in de voettekst (onderaan)", widget: text }
+          - { name: footer_slogan, label: "Regel helemaal onderaan", widget: string }
+      - name: diensten
+        label: "Diensten (de vier blokken)"
+        file: content/diensten.json
+        fields:
+          - name: diensten
+            label: Diensten
+            widget: list
+            allow_add: false
+            allow_remove: false
+            allow_reorder: true
+            summary: "{{fields.titel}}"
+            fields:
+              - { name: id, label: "Code (niet aanpassen)", widget: string, readonly: true }
+              - { name: titel, label: Titel, widget: string }
+              - { name: tekst, label: "Korte tekst", widget: text }
+
+  - name: paginas
+    label: "Pagina's"
+    format: json
+    editor: { preview: false }
+    files:
+      - name: home
+        label: "Home"
+        file: content/paginas/home.json
+        fields:
+          - { name: seo_titel, label: "Titel in Google (SEO-titel)", widget: string, hint: "Ideaal 50 tot 60 tekens. Wordt getoond als blauwe titel in Google en in het tabblad van de browser." }
+          - { name: seo_omschrijving, label: "Omschrijving in Google (meta description)", widget: text, hint: "Ideaal 120 tot 155 tekens. De korte tekst onder de titel in Google." }
+          - { name: label, label: "Klein label boven de kop", widget: string }
+          - { name: kop, label: "Hoofdkop (H1), wit deel", widget: string }
+          - { name: kop_geel, label: "Hoofdkop (H1), geel deel", widget: string, required: false }
+          - { name: intro, label: "Introtekst", widget: text }
+          - { name: kenmerken, label: "Vinkjes onder de knoppen", widget: list, field: { name: kenmerk, label: Kenmerk, widget: string } }
+          - { name: diensten_label, label: "Diensten: label", widget: string }
+          - { name: diensten_kop, label: "Diensten: kop (H2)", widget: string }
+          - { name: diensten_intro, label: "Diensten: intro", widget: text }
+          - { name: waarom_label, label: "Waarom wij: label", widget: string }
+          - { name: waarom_kop, label: "Waarom wij: kop (H2)", widget: string }
+          - { name: waarom_intro, label: "Waarom wij: intro", widget: text }
+          - name: waarom_punten
+            label: "Waarom wij: punten"
+            label_singular: punt
+            widget: list
+            summary: "{{fields.titel}}"
+            fields:
+              - { name: titel, label: Titel, widget: string }
+              - { name: tekst, label: Tekst, widget: text }
+          - { name: werkwijze_label, label: "Werkwijze: label", widget: string }
+          - { name: werkwijze_kop, label: "Werkwijze: kop (H2)", widget: string }
+          - name: werkwijze_stappen
+            label: "Werkwijze: stappen"
+            label_singular: stap
+            widget: list
+            summary: "{{fields.titel}}"
+            fields:
+              - { name: titel, label: Titel, widget: string }
+              - { name: tekst, label: Tekst, widget: text }
+          - { name: over_label, label: "Over ons: label", widget: string }
+          - { name: over_kop, label: "Over ons: kop (H2)", widget: string }
+          - { name: over_tekst, label: "Over ons: tekst", widget: markdown, buttons: [bold, italic, link], editor_components: [] }
+          - { name: faq_kop, label: "Kop boven de veelgestelde vragen", widget: string, required: false }
+          - { name: faq, label: "Veelgestelde vragen", label_singular: vraag, widget: list, required: false, summary: "{{fields.vraag}}", hint: "Deze vragen en antwoorden worden ook als gestructureerde gegevens aan Google gegeven.", fields: [ { name: vraag, label: Vraag, widget: string }, { name: antwoord, label: Antwoord, widget: text } ] }
+      - name: diensten
+        label: "Diensten (overzichtspagina)"
+        file: content/paginas/diensten.json
+        fields:
+          - { name: seo_titel, label: "Titel in Google (SEO-titel)", widget: string, hint: "Ideaal 50 tot 60 tekens. Wordt getoond als blauwe titel in Google en in het tabblad van de browser." }
+          - { name: seo_omschrijving, label: "Omschrijving in Google (meta description)", widget: text, hint: "Ideaal 120 tot 155 tekens. De korte tekst onder de titel in Google." }
+          - { name: label, label: "Klein label boven de kop", widget: string }
+          - { name: kop, label: "Hoofdkop van de pagina (H1)", widget: string, hint: "Eén duidelijke kop per pagina, met de belangrijkste zoekterm erin." }
+          - { name: intro, label: "Introtekst onder de kop", widget: text }
+          - { name: inhoud, label: "Tekst van de pagina", widget: markdown, hint: "Gebruik Kop 2 voor tussenkoppen (H2) en Kop 3 voor kleinere koppen. Opsommingen krijgen automatisch een vinkje. Een alinea met alleen een link wordt een knop.", buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list], editor_components: [] }
+          - { name: zijblok_kop, label: "Kop van het contactblok rechts", widget: string, required: false }
+      - name: metal-stud-calculatie
+        label: "Metal stud calculatie"
+        file: content/paginas/metal-stud-calculatie.json
+        fields:
+          - { name: seo_titel, label: "Titel in Google (SEO-titel)", widget: string, hint: "Ideaal 50 tot 60 tekens. Wordt getoond als blauwe titel in Google en in het tabblad van de browser." }
+          - { name: seo_omschrijving, label: "Omschrijving in Google (meta description)", widget: text, hint: "Ideaal 120 tot 155 tekens. De korte tekst onder de titel in Google." }
+          - { name: label, label: "Klein label boven de kop", widget: string }
+          - { name: kop, label: "Hoofdkop van de pagina (H1)", widget: string, hint: "Eén duidelijke kop per pagina, met de belangrijkste zoekterm erin." }
+          - { name: intro, label: "Introtekst onder de kop", widget: text }
+          - { name: inhoud, label: "Tekst van de pagina", widget: markdown, hint: "Gebruik Kop 2 voor tussenkoppen (H2) en Kop 3 voor kleinere koppen. Opsommingen krijgen automatisch een vinkje. Een alinea met alleen een link wordt een knop.", buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list], editor_components: [] }
+          - { name: zijblok_kop, label: "Kop van het contactblok rechts", widget: string, required: false }
+          - { name: faq_kop, label: "Kop boven de veelgestelde vragen", widget: string, required: false }
+          - { name: faq, label: "Veelgestelde vragen", label_singular: vraag, widget: list, required: false, summary: "{{fields.vraag}}", hint: "Deze vragen en antwoorden worden ook als gestructureerde gegevens aan Google gegeven.", fields: [ { name: vraag, label: Vraag, widget: string }, { name: antwoord, label: Antwoord, widget: text } ] }
+      - name: hoeveelheden-uittrekken
+        label: "Hoeveelheden uittrekken"
+        file: content/paginas/hoeveelheden-uittrekken.json
+        fields:
+          - { name: seo_titel, label: "Titel in Google (SEO-titel)", widget: string, hint: "Ideaal 50 tot 60 tekens. Wordt getoond als blauwe titel in Google en in het tabblad van de browser." }
+          - { name: seo_omschrijving, label: "Omschrijving in Google (meta description)", widget: text, hint: "Ideaal 120 tot 155 tekens. De korte tekst onder de titel in Google." }
+          - { name: label, label: "Klein label boven de kop", widget: string }
+          - { name: kop, label: "Hoofdkop van de pagina (H1)", widget: string, hint: "Eén duidelijke kop per pagina, met de belangrijkste zoekterm erin." }
+          - { name: intro, label: "Introtekst onder de kop", widget: text }
+          - { name: inhoud, label: "Tekst van de pagina", widget: markdown, hint: "Gebruik Kop 2 voor tussenkoppen (H2) en Kop 3 voor kleinere koppen. Opsommingen krijgen automatisch een vinkje. Een alinea met alleen een link wordt een knop.", buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list], editor_components: [] }
+          - { name: zijblok_kop, label: "Kop van het contactblok rechts", widget: string, required: false }
+          - { name: faq_kop, label: "Kop boven de veelgestelde vragen", widget: string, required: false }
+          - { name: faq, label: "Veelgestelde vragen", label_singular: vraag, widget: list, required: false, summary: "{{fields.vraag}}", hint: "Deze vragen en antwoorden worden ook als gestructureerde gegevens aan Google gegeven.", fields: [ { name: vraag, label: Vraag, widget: string }, { name: antwoord, label: Antwoord, widget: text } ] }
+      - name: advies
+        label: "Advies brand, geluid en stabiliteit"
+        file: content/paginas/advies.json
+        fields:
+          - { name: seo_titel, label: "Titel in Google (SEO-titel)", widget: string, hint: "Ideaal 50 tot 60 tekens. Wordt getoond als blauwe titel in Google en in het tabblad van de browser." }
+          - { name: seo_omschrijving, label: "Omschrijving in Google (meta description)", widget: text, hint: "Ideaal 120 tot 155 tekens. De korte tekst onder de titel in Google." }
+          - { name: label, label: "Klein label boven de kop", widget: string }
+          - { name: kop, label: "Hoofdkop van de pagina (H1)", widget: string, hint: "Eén duidelijke kop per pagina, met de belangrijkste zoekterm erin." }
+          - { name: intro, label: "Introtekst onder de kop", widget: text }
+          - { name: inhoud, label: "Tekst van de pagina", widget: markdown, hint: "Gebruik Kop 2 voor tussenkoppen (H2) en Kop 3 voor kleinere koppen. Opsommingen krijgen automatisch een vinkje. Een alinea met alleen een link wordt een knop.", buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list], editor_components: [] }
+          - { name: zijblok_kop, label: "Kop van het contactblok rechts", widget: string, required: false }
+          - { name: faq_kop, label: "Kop boven de veelgestelde vragen", widget: string, required: false }
+          - { name: faq, label: "Veelgestelde vragen", label_singular: vraag, widget: list, required: false, summary: "{{fields.vraag}}", hint: "Deze vragen en antwoorden worden ook als gestructureerde gegevens aan Google gegeven.", fields: [ { name: vraag, label: Vraag, widget: string }, { name: antwoord, label: Antwoord, widget: text } ] }
+      - name: offertes-en-inkoop
+        label: "Offertes en inkoop"
+        file: content/paginas/offertes-en-inkoop.json
+        fields:
+          - { name: seo_titel, label: "Titel in Google (SEO-titel)", widget: string, hint: "Ideaal 50 tot 60 tekens. Wordt getoond als blauwe titel in Google en in het tabblad van de browser." }
+          - { name: seo_omschrijving, label: "Omschrijving in Google (meta description)", widget: text, hint: "Ideaal 120 tot 155 tekens. De korte tekst onder de titel in Google." }
+          - { name: label, label: "Klein label boven de kop", widget: string }
+          - { name: kop, label: "Hoofdkop van de pagina (H1)", widget: string, hint: "Eén duidelijke kop per pagina, met de belangrijkste zoekterm erin." }
+          - { name: intro, label: "Introtekst onder de kop", widget: text }
+          - { name: inhoud, label: "Tekst van de pagina", widget: markdown, hint: "Gebruik Kop 2 voor tussenkoppen (H2) en Kop 3 voor kleinere koppen. Opsommingen krijgen automatisch een vinkje. Een alinea met alleen een link wordt een knop.", buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list], editor_components: [] }
+          - { name: zijblok_kop, label: "Kop van het contactblok rechts", widget: string, required: false }
+          - { name: faq_kop, label: "Kop boven de veelgestelde vragen", widget: string, required: false }
+          - { name: faq, label: "Veelgestelde vragen", label_singular: vraag, widget: list, required: false, summary: "{{fields.vraag}}", hint: "Deze vragen en antwoorden worden ook als gestructureerde gegevens aan Google gegeven.", fields: [ { name: vraag, label: Vraag, widget: string }, { name: antwoord, label: Antwoord, widget: text } ] }
+      - name: uitbesteden
+        label: "Afbouwcalculatie uitbesteden"
+        file: content/paginas/uitbesteden.json
+        fields:
+          - { name: seo_titel, label: "Titel in Google (SEO-titel)", widget: string, hint: "Ideaal 50 tot 60 tekens. Wordt getoond als blauwe titel in Google en in het tabblad van de browser." }
+          - { name: seo_omschrijving, label: "Omschrijving in Google (meta description)", widget: text, hint: "Ideaal 120 tot 155 tekens. De korte tekst onder de titel in Google." }
+          - { name: label, label: "Klein label boven de kop", widget: string }
+          - { name: kop, label: "Hoofdkop van de pagina (H1)", widget: string, hint: "Eén duidelijke kop per pagina, met de belangrijkste zoekterm erin." }
+          - { name: intro, label: "Introtekst onder de kop", widget: text }
+          - { name: inhoud, label: "Tekst van de pagina", widget: markdown, hint: "Gebruik Kop 2 voor tussenkoppen (H2) en Kop 3 voor kleinere koppen. Opsommingen krijgen automatisch een vinkje. Een alinea met alleen een link wordt een knop.", buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list], editor_components: [] }
+          - { name: zijblok_kop, label: "Kop van het contactblok rechts", widget: string, required: false }
+          - { name: faq_kop, label: "Kop boven de veelgestelde vragen", widget: string, required: false }
+          - { name: faq, label: "Veelgestelde vragen", label_singular: vraag, widget: list, required: false, summary: "{{fields.vraag}}", hint: "Deze vragen en antwoorden worden ook als gestructureerde gegevens aan Google gegeven.", fields: [ { name: vraag, label: Vraag, widget: string }, { name: antwoord, label: Antwoord, widget: text } ] }
+      - name: over-ons
+        label: "Over ons"
+        file: content/paginas/over-ons.json
+        fields:
+          - { name: seo_titel, label: "Titel in Google (SEO-titel)", widget: string, hint: "Ideaal 50 tot 60 tekens. Wordt getoond als blauwe titel in Google en in het tabblad van de browser." }
+          - { name: seo_omschrijving, label: "Omschrijving in Google (meta description)", widget: text, hint: "Ideaal 120 tot 155 tekens. De korte tekst onder de titel in Google." }
+          - { name: label, label: "Klein label boven de kop", widget: string }
+          - { name: kop, label: "Hoofdkop van de pagina (H1)", widget: string, hint: "Eén duidelijke kop per pagina, met de belangrijkste zoekterm erin." }
+          - { name: intro, label: "Introtekst onder de kop", widget: text }
+          - { name: inhoud, label: "Tekst van de pagina", widget: markdown, hint: "Gebruik Kop 2 voor tussenkoppen (H2) en Kop 3 voor kleinere koppen. Opsommingen krijgen automatisch een vinkje. Een alinea met alleen een link wordt een knop.", buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list], editor_components: [] }
+          - { name: zijblok_kop, label: "Kop van het contactblok rechts", widget: string, required: false }
+          - { name: contactblok_kop, label: "Kop van het contactblok onderaan", widget: string, required: false }
+          - { name: contactblok_tekst, label: "Tekst van het contactblok onderaan", widget: text, required: false }
+      - name: contact
+        label: "Contact"
+        file: content/paginas/contact.json
+        fields:
+          - { name: seo_titel, label: "Titel in Google (SEO-titel)", widget: string, hint: "Ideaal 50 tot 60 tekens. Wordt getoond als blauwe titel in Google en in het tabblad van de browser." }
+          - { name: seo_omschrijving, label: "Omschrijving in Google (meta description)", widget: text, hint: "Ideaal 120 tot 155 tekens. De korte tekst onder de titel in Google." }
+          - { name: label, label: "Klein label boven de kop", widget: string }
+          - { name: kop, label: "Hoofdkop van de pagina (H1)", widget: string, hint: "Eén duidelijke kop per pagina, met de belangrijkste zoekterm erin." }
+          - { name: intro, label: "Introtekst onder de kop", widget: text }
+          - { name: adres_tekst, label: "Tekst onder het adres", widget: text }
