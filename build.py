@@ -59,7 +59,7 @@ MAIL_REQUEST = MAIL + "?subject=" + quote("Calculatie-aanvraag") + "&body=" + qu
     "Projectnaam en plaats:\n"
     "Wat moet er gecalculeerd worden (wanden, plafonds, overig):\n"
     "Gewenste datum calculatie gereed:\n"
-    "Bijlagen: bestek en tekeningen\n\n"
+    "Bijlagen: bestek en plattegronden\n\n"
     "Met vriendelijke groet,\n\n"
     "Naam:\nBedrijf:\nTelefoon:\n"
 )
@@ -98,7 +98,7 @@ SERVICES = [
         "url": "/metal-stud-calculatie/",
         "title": "Metal stud calculatie",
         "icon": "calc",
-        "text": "Materiaal en uren voor metal stud wanden en plafonds, berekend op basis van bestek en tekeningen.",
+        "text": "Materiaal en uren voor metal stud wanden en plafonds, berekend op basis van bestek en plattegronden.",
     },
     {
         "url": "/hoeveelheden-uittrekken/",
@@ -186,7 +186,7 @@ def service_schema(name, desc, url):
         "serviceType": name,
         "provider": {"@id": BASE + "/#organisatie"},
         "areaServed": {"@type": "Country", "name": "Nederland"},
-        "audience": {"@type": "BusinessAudience", "audienceType": "Afbouwbedrijven en aannemers"},
+        "audience": {"@type": "BusinessAudience", "audienceType": "Afbouwbedrijven, architecten, beleggers en projectontwikkelaars"},
     }
 
 
@@ -204,12 +204,12 @@ def faq_html(faqs, heading="Veelgestelde vragen"):
 </section>'''
 
 
-def cta_html(title="Project op de planning?", text="Stuur uw bestek en tekeningen. Wij laten snel weten wat we voor u kunnen doen."):
+def cta_html(title="Project op de planning?", text="Stuur het bestek en de plattegronden. Wij laten snel weten wat we voor u kunnen doen."):
     return f'''<section class="cta" aria-label="Neem contact op">
   <div class="wrap">
     <div><h2>{esc(title)}</h2><p>{esc(text)}</p></div>
     <div class="btn-row">
-      <a class="btn btn--dark" href="{esc(MAIL_REQUEST)}">{I["send"]}Stuur uw tekeningen</a>
+      <a class="btn btn--dark" href="{esc(MAIL_REQUEST)}">{I["send"]}Stuur uw plattegronden</a>
       <a class="btn btn--outline" href="{TEL}">{I["phone"]}Bel {BIZ["phone_display"]}</a>
     </div>
   </div>
@@ -219,8 +219,8 @@ def cta_html(title="Project op de planning?", text="Stuur uw bestek en tekeninge
 def aside_html(title="Calculatie nodig?"):
     return f'''<aside class="aside" aria-label="Direct contact">
   <p class="aside-title">{esc(title)}</p>
-  <p>Mail uw bestek en tekeningen of bel ons direct. Wij denken graag mee over de aanpak van uw project.</p>
-  <a class="btn btn--gold" href="{esc(MAIL_REQUEST)}">{I["send"]}Stuur uw tekeningen</a>
+  <p>Mail het bestek en de plattegronden of bel ons direct. Wij denken graag mee over de aanpak van uw project.</p>
+  <a class="btn btn--gold" href="{esc(MAIL_REQUEST)}">{I["send"]}Stuur uw plattegronden</a>
   <a class="btn btn--ghost" href="{TEL}">{I["phone"]}{BIZ["phone_display"]}</a>
   <a class="btn btn--ghost" href="{MAIL}">{I["mail"]}{BIZ["email"]}</a>
 </aside>'''
@@ -383,11 +383,13 @@ PAGES = []
 # ---- Home
 HOME_FAQ = [
     ("Wat doet een calculatiebureau voor de afbouw?",
-     "Een calculatiebureau rekent voor afbouwbedrijven uit hoeveel materiaal en hoeveel uren een project kost. SEC Calculaties is gespecialiseerd in de droge afbouw: wij trekken de hoeveelheden van metal stud wanden en plafonds uit het bestek en de tekeningen en maken daar een begroting van."),
+     "Een calculatiebureau rekent voor afbouwbedrijven, architecten, beleggers en projectontwikkelaars uit hoeveel materiaal en hoeveel uren een project kost. SEC Calculaties is gespecialiseerd in de droge afbouw: wij trekken de hoeveelheden van metal stud wanden en plafonds uit het bestek en de plattegronden en maken daar een begroting van."),
     ("Welke gegevens hebben jullie nodig voor een afbouwcalculatie?",
-     "Het bestek en de tekeningen van het project, bijvoorbeeld als pdf. Wilt u een complete offerte, stuur dan ook uw inkoopgegevens mee. Ontbreekt er iets, dan nemen wij contact met u op."),
+     "Het bestek en de plattegronden van het project, bijvoorbeeld als pdf. Wilt u een complete offerte, stuur dan ook uw inkoopgegevens mee. Ontbreekt er iets, dan nemen wij contact met u op."),
     ("Kan ik de hoeveelheden in mijn eigen calculatieprogramma gebruiken?",
      "Ja. Wij leveren de hoeveelheden zo aan dat u ze eenvoudig in uw eigen systeem verwerkt."),
+    ("Waarmee trekken jullie de hoeveelheden uit?",
+     "Wij trekken de hoeveelheden uit met Bluebeam, rechtstreeks vanaf de pdf-plattegronden. Door het gebruik van Bluebeam zijn eventuele latere wijzigingen snel en efficiënt door te voeren, ook als de definitieve werktekeningen komen."),
     ("Werken jullie in heel Nederland?",
      "Ja. Omdat wij digitaal werken, is ons werkgebied heel Nederland. Voor een kennismaking komen wij graag bij u langs."),
     ("Kunnen jullie ook advies geven en de inkoop verzorgen?",
@@ -409,21 +411,21 @@ PAGES.append({
     "url": "/",
     "file": "index.html",
     "title": "Afbouwcalculatie voor de droge afbouw | SEC Calculaties",
-    "description": "Calculatiebureau voor afbouwbedrijven: hoeveelheden en begrotingen voor metal stud wanden en plafonds, uit bestek en tekening. 30+ jaar ervaring.",
+    "description": "Calculatiebureau voor afbouwbedrijven: hoeveelheden en begrotingen voor metal stud wanden en plafonds, uit bestek en plattegrond. 30+ jaar ervaring.",
     "schema": [faq_schema(HOME_FAQ)],
     "body": f'''<section class="hero">
   <div class="wrap">
     <span class="eyebrow">Calculatiebureau droge afbouw</span>
     <h1>Afbouwcalculatie voor <span>metal stud wanden en plafonds</span></h1>
-    <p class="lead">SEC Calculaties berekent voor afbouwbedrijven de benodigde materialen en uren, op basis van uw bestek en tekeningen. Zo dient u uw project op tijd en scherp in.</p>
+    <p class="lead">SEC Calculaties berekent voor afbouwbedrijven, architecten, beleggers en projectontwikkelaars de benodigde materialen en uren, op basis van het bestek en de plattegronden. De hoeveelheden trekken wij met Bluebeam uit, rechtstreeks vanaf de pdf-plattegronden.</p>
     <div class="btn-row">
-      <a class="btn btn--gold" href="{esc(MAIL_REQUEST)}">{I["send"]}Stuur uw tekeningen</a>
+      <a class="btn btn--gold" href="{esc(MAIL_REQUEST)}">{I["send"]}Stuur uw plattegronden</a>
       <a class="btn btn--ghost" href="{TEL}">{I["phone"]}Bel {BIZ["phone_display"]}</a>
     </div>
     <ul class="trust">
       <li>{I["check"]}Meer dan 30 jaar ervaring in de afbouw</li>
       <li>{I["check"]}Werkgebied heel Nederland</li>
-      <li>{I["check"]}Aangeleverd voor uw eigen systeem</li>
+      <li>{I["check"]}Hoeveelheden uittrekken met Bluebeam</li>
     </ul>
   </div>
 </section>
@@ -457,8 +459,8 @@ PAGES.append({
       <h2 id="werkwijze-titel">Zo werkt een calculatie bij SEC Calculaties</h2>
     </div>
     <ol class="steps">
-      <li><h3>U stuurt bestek en tekeningen</h3><p>Mail de projectstukken en laat weten wat er berekend moet worden en wanneer.</p></li>
-      <li><h3>Wij trekken de hoeveelheden uit</h3><p>Wij bepalen per wand- en plafondtype de hoeveelheden materiaal en uren.</p></li>
+      <li><h3>U stuurt bestek en plattegronden</h3><p>Mail de projectstukken en laat weten wat er berekend moet worden en wanneer.</p></li>
+      <li><h3>Wij trekken de hoeveelheden uit</h3><p>Met Bluebeam bepalen wij per wand- en plafondtype de hoeveelheden materiaal en uren.</p></li>
       <li><h3>U ontvangt de calculatie</h3><p>Overzichtelijk en klaar om in uw eigen systeem te verwerken.</p></li>
       <li><h3>Advies, offerte of inkoop</h3><p>Desgewenst met alternatieven, advies en een offerte op basis van uw inkoopgegevens.</p></li>
     </ol>
@@ -511,20 +513,20 @@ PAGES.append({
 # ---- Metal stud calculatie
 MS_FAQ = [
     ("Wat zit er in een metal stud calculatie?",
-     "Een overzicht van de benodigde materialen en uren per wand- en plafondtype: profielen, beplating, isolatie, bevestigingsmaterialen en de arbeidstijd. Daarmee maakt u een onderbouwde begroting of offerte."),
+     "Een overzicht van de benodigde materialen en uren per wand- en plafondtype: profielen, beplating, isolatie, bevestigingsmiddelen en de arbeidstijd. Daarmee maakt u een onderbouwde begroting of offerte."),
     ("Berekenen jullie ook systeemwanden en verlaagde plafonds?",
      "Wij zijn gespecialiseerd in metal stud wanden en plafonds. Heeft u een project met andere systemen, neem dan contact op. Dan bespreken we wat mogelijk is."),
-    ("Houden jullie rekening met eisen voor brand en geluid?",
-     "Ja. Wij kijken naar de eisen uit het bestek en adviseren, in overleg met fabrikanten zoals Gyproc en Knauf, over geschikte systemen en alternatieven."),
+    ("Houden jullie rekening met eisen voor brand, geluid en stabiliteit?",
+     "Ja. Wij kijken naar de eisen uit het bestek voor brand, geluid en stabiliteit en adviseren, in overleg met fabrikanten zoals Gyproc en Knauf, over geschikte systemen en alternatieven."),
 ]
 PAGES.append({
     "url": "/metal-stud-calculatie/",
     "file": "metal-stud-calculatie/index.html",
     "title": "Calculatie metal stud wanden en plafonds | SEC Calculaties",
-    "description": "Metal stud calculatie uitbesteden? Wij berekenen materiaal en uren voor metal stud wanden en plafonds op basis van bestek en tekeningen.",
+    "description": "Metal stud calculatie uitbesteden? Wij berekenen materiaal en uren voor metal stud wanden en plafonds op basis van bestek en plattegronden.",
     "schema": [
         breadcrumb_schema([("/", "Home"), ("/diensten/", "Diensten"), ("/metal-stud-calculatie/", "Metal stud calculatie")]),
-        service_schema("Metal stud calculatie", "Berekening van materiaal en uren voor metal stud wanden en plafonds op basis van bestek en tekeningen.", "/metal-stud-calculatie/"),
+        service_schema("Metal stud calculatie", "Berekening van materiaal en uren voor metal stud wanden en plafonds op basis van bestek en plattegronden.", "/metal-stud-calculatie/"),
         faq_schema(MS_FAQ),
     ],
     "body": f'''{page_hero([("/", "Home"), ("/diensten/", "Diensten"), ("/metal-stud-calculatie/", "Metal stud calculatie")], "Metal stud calculatie", "Calculatie van metal stud wanden en plafonds", "Wij berekenen de benodigde materialen en uren voor metal stud wanden en plafonds, zodat u met een scherpe en onderbouwde prijs inschrijft.")}
@@ -532,19 +534,19 @@ PAGES.append({
   <div class="wrap split">
     <div class="prose">
       <h2>Een complete calculatie voor de droge afbouw</h2>
-      <p>Een goede metal stud calculatie begint bij het bestek en de tekeningen. Wij lopen het project per ruimte door en bepalen per wand- en plafondtype wat er nodig is. U krijgt een helder overzicht dat u direct kunt gebruiken voor uw begroting.</p>
+      <p>Een goede metal stud calculatie begint bij het bestek en de plattegronden. Wij lopen het project per ruimte door en bepalen per wand- en plafondtype wat er nodig is. U krijgt een helder overzicht dat u direct kunt gebruiken voor uw begroting.</p>
       <h3>Wat wij voor u berekenen</h3>
       <ul class="checks">
-        <li>Hoeveelheden per wand- en plafondtype, op basis van bestek en tekeningen</li>
-        <li>Benodigde materialen: profielen, beplating, isolatie en bevestiging</li>
+        <li>Hoeveelheden per wand- en plafondtype volgens bestek en plattegronden, alsmede van de estrichvloeren</li>
+        <li>Benodigde materialen: profielen, beplating, isolatie en bevestigingsmiddelen</li>
         <li>Benodigde uren voor de uitvoering</li>
-        <li>Aandachtspunten uit het bestek, zoals eisen voor brand en geluid</li>
+        <li>Aandachtspunten uit het bestek, zoals eisen voor brand, geluid en stabiliteit</li>
         <li>Mogelijke alternatieven die tijd of geld besparen</li>
       </ul>
       <h2>Waarom een externe calculator?</h2>
-      <p>Calculeren kost tijd, juist als er meerdere aanvragen tegelijk binnenkomen. Door de calculatie uit te besteden, schrijft u in op meer projecten zonder extra mensen in dienst te nemen. En omdat wij zelf jarenlang metal stud wanden en plafonds hebben gebouwd, rekenen wij met de praktijk in ons achterhoofd.</p>
+      <p>Calculeren kost tijd, juist als er meerdere aanvragen tegelijk binnenkomen. Door de calculatie uit te besteden, schrijft u in op meer projecten zonder extra mensen in dienst te nemen. Doordat wij zelf jarenlang metal stud wanden en plafonds hebben gebouwd, calculeren wij met de praktijk in ons achterhoofd.</p>
       <h2>Klaar voor uw eigen systeem</h2>
-      <p>Wij leveren de hoeveelheden zo aan dat u ze eenvoudig in uw eigen calculatie- of offertesysteem verwerkt. Geen dubbel werk, geen overtypen.</p>
+      <p>Wij leveren de hoeveelheden zo aan dat u ze eenvoudig in uw eigen calculatie- of offertesysteem verwerkt. Door het gebruik van Bluebeam zijn eventuele latere wijzigingen snel en efficiënt door te voeren, ook als de definitieve werktekeningen komen.</p>
     </div>
     {aside_html()}
   </div>
@@ -562,7 +564,7 @@ PAGES.append({
 # ---- Hoeveelheden uittrekken
 HV_FAQ = [
     ("Wat betekent hoeveelheden uittrekken?",
-     "Bij hoeveelheden uittrekken bepaalt de calculator uit de tekeningen en het bestek hoeveel meter wand, hoeveel vierkante meter plafond en hoeveel materiaal er nodig is. Dat is de basis van iedere begroting."),
+     "Bij hoeveelheden uittrekken bepaalt de calculator uit de plattegronden en het bestek hoeveel meter wand, hoeveel vierkante meter plafond en hoeveel materiaal er nodig is. Dat is de basis van iedere begroting."),
     ("In welke vorm ontvang ik de hoeveelheden?",
      "Wij stemmen de aanlevering af op uw werkwijze, zodat u de hoeveelheden eenvoudig in uw eigen systeem verwerkt."),
 ]
@@ -570,27 +572,30 @@ PAGES.append({
     "url": "/hoeveelheden-uittrekken/",
     "file": "hoeveelheden-uittrekken/index.html",
     "title": "Hoeveelheden uittrekken droge afbouw | SEC Calculaties",
-    "description": "Wij trekken de hoeveelheden van metal stud wanden en plafonds uit bestek en tekeningen, aangeleverd zodat u ze direct in uw eigen systeem verwerkt.",
+    "description": "Wij trekken de hoeveelheden van metal stud wanden en plafonds uit bestek en plattegronden, aangeleverd zodat u ze direct in uw eigen systeem verwerkt.",
     "schema": [
         breadcrumb_schema([("/", "Home"), ("/diensten/", "Diensten"), ("/hoeveelheden-uittrekken/", "Hoeveelheden uittrekken")]),
-        service_schema("Hoeveelheden uittrekken", "Hoeveelheden van metal stud wanden en plafonds uittrekken uit bestek en tekeningen.", "/hoeveelheden-uittrekken/"),
+        service_schema("Hoeveelheden uittrekken", "Hoeveelheden van metal stud wanden en plafonds uittrekken uit bestek en plattegronden.", "/hoeveelheden-uittrekken/"),
         faq_schema(HV_FAQ),
     ],
-    "body": f'''{page_hero([("/", "Home"), ("/diensten/", "Diensten"), ("/hoeveelheden-uittrekken/", "Hoeveelheden uittrekken")], "Hoeveelheden uittrekken", "Hoeveelheden uittrekken uit bestek en tekeningen", "Nauwkeurige hoeveelheden zijn de basis van elke goede afbouwcalculatie. Wij bepalen ze voor u, per wand- en plafondtype.")}
+    "body": f'''{page_hero([("/", "Home"), ("/diensten/", "Diensten"), ("/hoeveelheden-uittrekken/", "Hoeveelheden uittrekken")], "Hoeveelheden uittrekken", "Hoeveelheden uittrekken uit bestek en plattegronden", "Nauwkeurige hoeveelheden zijn de basis van elke goede afbouwcalculatie. Wij bepalen ze voor u, per wand- en plafondtype.")}
 <section class="section">
   <div class="wrap split">
     <div class="prose">
       <h2>De basis van uw begroting</h2>
-      <p>Een fout in de hoeveelheden werkt door in de hele begroting. Daarom nemen wij de tijd om bestek en tekeningen zorgvuldig door te lopen. Wij bepalen de hoeveelheden van metal stud wanden en plafonds en leveren die overzichtelijk aan.</p>
+      <p>Een fout in de hoeveelheden werkt door in de hele begroting. Daarom nemen wij de tijd om bestek en plattegronden zorgvuldig door te lopen. Wij bepalen de hoeveelheden van metal stud wanden en plafonds en leveren die overzichtelijk aan.</p>
       <h3>Zo pakken wij het aan</h3>
       <ul class="checks">
-        <li>Bestek en tekeningen naast elkaar: wat wordt er gevraagd en waar?</li>
-        <li>Hoeveelheden per wand- en plafondtype, per ruimte of bouwdeel</li>
+        <li>Bestek en plattegronden naast elkaar: wat wordt er gevraagd en waar?</li>
+        <li>Hoeveelheden per wand- en plafondtype volgens bestek en plattegronden, per ruimte of bouwdeel</li>
         <li>Onduidelijkheden in de stukken signaleren wij en bespreken wij met u</li>
+        <li>Bij onduidelijkheden nemen wij contact op met de fabrikanten en vragen wij eventueel ook hun advies</li>
         <li>Aanlevering die aansluit op uw eigen systeem</li>
       </ul>
       <h2>Alleen hoeveelheden, of een complete calculatie</h2>
-      <p>Heeft u eigen prijzen en normen, dan kunt u volstaan met de hoeveelheden. Wilt u meer uit handen geven, dan maken wij er een complete <a href="/metal-stud-calculatie/">metal stud calculatie</a> of een <a href="/offertes-en-inkoop/">offerte</a> van.</p>
+      <p>U bepaalt natuurlijk zelf wat u wilt uitbesteden. Wij kunnen voor u een <a href="/metal-stud-calculatie/">complete calculatie</a> of een <a href="/offertes-en-inkoop/">offerte</a> maken, maar ook alleen de hoeveelheden bepalen met Bluebeam is mogelijk.</p>
+      <h2>Werken met Bluebeam</h2>
+      <p>Wij trekken de hoeveelheden uit met Bluebeam, rechtstreeks vanaf de pdf-plattegronden. Door het gebruik van Bluebeam zijn eventuele latere wijzigingen snel en efficiënt door te voeren, ook als de definitieve werktekeningen komen.</p>
     </div>
     {aside_html()}
   </div>
@@ -634,7 +639,10 @@ PAGES.append({
         <li>Geluidsisolatie tussen ruimtes</li>
         <li>Stabiliteit bij hoge wanden of zware belasting</li>
         <li>Alternatieven die aan dezelfde eisen voldoen, maar voordeliger zijn</li>
+        <li>De juiste werkvolgorde op de bouw</li>
       </ul>
+      <h2>De werkvolgorde beoordelen</h2>
+      <p>Wij beoordelen ook de werkvolgorde van het werk. Bijvoorbeeld: eerst de woningscheidende wanden op de ruwe vloer plaatsen, daarna de afbouwvloeren leggen en pas daarna de kamerscheidende wanden.</p>
       <h2>Alternatieven die geld besparen</h2>
       <p>Op basis van de aangeleverde gegevens geven wij mogelijke alternatieven aan. Zo kiest u met uw opdrachtgever voor kwalitatief goede materialen en de voordeligste manier van bouwen.</p>
     </div>
@@ -731,7 +739,7 @@ PAGES.append({
       <p>Wij werken met een strakke en realistische planning, zodat u uw project op tijd kunt indienen. Korte lijnen staan daarbij voorop: u heeft rechtstreeks contact met degene die uw project doorrekent.</p>
       <h2>Zo werkt het</h2>
       <ol>
-        <li>U stuurt bestek, tekeningen en de gewenste datum.</li>
+        <li>U stuurt bestek, plattegronden en de gewenste datum.</li>
         <li>Wij laten weten of het in de planning past en bespreken de aanpak.</li>
         <li>Wij trekken de hoeveelheden uit en maken de calculatie.</li>
         <li>U ontvangt de calculatie, klaar voor verwerking in uw eigen systeem.</li>
@@ -767,7 +775,7 @@ PAGES.append({
     {aside_html("Kennismaken?")}
   </div>
 </section>
-{cta_html("Zullen we kennismaken?", "Wij komen graag bij u langs, waar in Nederland u ook zit.")}''',
+{cta_html("Zullen we kennismaken?", "Wij komen graag bij u langs voor een kennismaking.")}''',
 })
 
 # ---- Contact
@@ -777,13 +785,13 @@ PAGES.append({
     "title": "Contact: calculatie aanvragen | SEC Calculaties",
     "description": f"Calculatie aanvragen of kennismaken? Bel {BIZ['phone_display']} of mail {BIZ['email']}. SEC Calculaties, {BIZ['street']}, {BIZ['city']}.",
     "schema": [breadcrumb_schema([("/", "Home"), ("/contact/", "Contact")])],
-    "body": f'''{page_hero([("/", "Home"), ("/contact/", "Contact")], "Contact", "Contact en calculatie aanvragen", "Stuur uw bestek en tekeningen, of bel ons direct. Wij reageren zo snel mogelijk.")}
+    "body": f'''{page_hero([("/", "Home"), ("/contact/", "Contact")], "Contact", "Contact en calculatie aanvragen", "Stuur het bestek en de plattegronden, of bel ons direct. Wij reageren zo snel mogelijk.")}
 <section class="section">
   <div class="wrap">
     <div class="contact-cards">
       <a class="contact-card" href="{TEL}"><span class="icon">{I["phone"]}</span><span class="label">Bellen</span><span class="value">{BIZ["phone_display"]}</span></a>
       <a class="contact-card" href="{MAIL}"><span class="icon">{I["mail"]}</span><span class="label">Mailen</span><span class="value">{BIZ["email"]}</span></a>
-      <a class="contact-card" href="{esc(MAIL_REQUEST)}"><span class="icon">{I["send"]}</span><span class="label">Calculatie aanvragen</span><span class="value">Stuur uw tekeningen</span></a>
+      <a class="contact-card" href="{esc(MAIL_REQUEST)}"><span class="icon">{I["send"]}</span><span class="label">Calculatie aanvragen</span><span class="value">Stuur uw plattegronden</span></a>
     </div>
   </div>
 </section>
